@@ -49,7 +49,7 @@ const year = new Date().getFullYear()
 
 <template>
      <!-- foreground const for dark and light modes -->
-    <footer id="wolontariat" class="bg-footer rounded-tl-[40px]  rounded-tr-[40px]">
+    <footer class="bg-footer rounded-tl-[40px]  rounded-tr-[40px]">
         <div class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-3 gap-12">
             <div>
                 <div class="flex items-center gap-2.5 mb-5">
@@ -101,18 +101,20 @@ const year = new Date().getFullYear()
                 </ul>
             </div>
 
-            <div>
+            <div id="kontakt" class="scroll-mt-24">
                 <p class="font-mono text-[#7A8A96]/50 text-xs uppercase tracking-[0.2em] mb-5">
                     Kontakt
                 </p>
-                <p class="font-body text-text-muted text-sm mb-1">hello@codeforpoznan.pl</p>
+                <p class="font-body text-sm mb-1">
+                    <a href="mailto:hello@codeforpoznan.pl" class="text-text-muted hover:text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors">hello@codeforpoznan.pl</a>
+                </p>
                 <p class="font-body text-text-muted text-sm mb-8">Poznań, Polska</p>
                 <a
                     href="#dolacz-do-nas"
-                    @click="trackJoin('footer_support')"
+                    @click="trackJoin('footer_join')"
                     class="font-display font-bold inline-block bg-primary rounded-md text-white px-6 py-2.5 text-sm hover:bg-primary-active transition-colors"
                 >
-                    Wesprzyj nas
+                    Dołącz do nas
                 </a>
             </div>
         </div>
