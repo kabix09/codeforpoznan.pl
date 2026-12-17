@@ -66,11 +66,12 @@ const stats = [
                     
                     <div class="relative w-full h-full rounded-3xl overflow-hidden shadow-2xl z-10 bg-white">
                         <NuxtImg fetchpriority="high" preload="true"
-                            src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=900&fit=crop&auto=format"
+                            src="/images/hero-team.jpg"
                             alt="Zespół Code for Poznań podczas pracy"
-                            class="w-full h-full object-cover"
+                            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2  h-[100%] max-w-none object-cover rotate-90"
                         />
                     </div>
+                        <!-- https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=900&fit=crop&auto=format -->
                 </div>
 
                 <!-- Pływająca karta oparta o wielokolorowość i hierarchię szarości -->
