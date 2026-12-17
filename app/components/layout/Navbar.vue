@@ -1,6 +1,5 @@
 <script setup>
 import { ref } from 'vue'
-import { Menu, X,} from '@lucide/vue'
 import { useTracking } from '~/composables/useTracking'
 
 const { trackJoin } = useTracking()
@@ -31,11 +30,19 @@ const closeMenu = () => {
   isOpen.value = false
 }
 
+// Escape to close mobile menu and add foctu efect to button
+const menuButton = ref(null)
+const closeMenuAndFocus = () => {
+  if (!isOpen.value) return
+  isOpen.value = false
+  menuButton.value?.focus()
+}
+
 </script>
 
 <template>
     <header class="bg-muted-foreground">
-        <nav class="fixed top-0 left-0 right-0 z-50 bg-white/96 backdrop-blur-md border-b border-border">
+        <nav @keydown.esc="closeMenuAndFocus" class="fixed top-0 left-0 right-0 z-50 bg-white/96 backdrop-blur-md border-b border-border">
             <!-- Główny pasek nawigacji -->
             <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
             
@@ -105,17 +112,33 @@ const closeMenu = () => {
                     </a>
                 </div>
 
-                <button 
-                    class="md:hidden text-muted-foreground hover:text-foreground" 
-                    @click="isOpen = !isOpen" 
+                <button
+                    ref="menuButton"
+                    type="button"
+                    class="md:hidden -mr-3 p-3 rounded-md text-text-main focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    @click="toggleMenu"
                     aria-label="Menu"
+                    :aria-expanded="isOpen"
+                    aria-controls="mobile-menu"
                 >
-                    <X v-if="isOpen" :size="20" />
-                    <Menu v-else :size="20" />
+                    <span class="relative block w-5 h-5" aria-hidden="true">
+                        <span
+                            class="absolute left-0.5 top-1/2 -mt-px h-0.5 w-4 rounded-full bg-current transition-transform duration-200 ease-out motion-reduce:transition-none"
+                            :class="isOpen ? 'rotate-45' : '-translate-y-[5px]'"
+                        />
+                        <span
+                            class="absolute left-0.5 top-1/2 -mt-px h-0.5 w-4 rounded-full bg-current transition-opacity duration-150 ease-out motion-reduce:transition-none"
+                            :class="isOpen ? 'opacity-0' : 'opacity-100'"
+                        />
+                        <span
+                            class="absolute left-0.5 top-1/2 -mt-px h-0.5 w-4 rounded-full bg-current transition-transform duration-200 ease-out motion-reduce:transition-none"
+                            :class="isOpen ? '-rotate-45' : 'translate-y-[5px]'"
+                        />
+                    </span>
                 </button>
             </div>
 
-            <div v-if="isOpen" class="md:hidden bg-background border-t border-border px-6 py-5 flex flex-col gap-3">
+            <div v-if="isOpen" id="mobile-menu" class="md:hidden bg-background border-t border-border px-6 py-5 flex flex-col gap-3">
                 <NuxtLink 
                     v-for="l in navLinks" 
                     :key="l.href" 
