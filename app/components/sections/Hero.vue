@@ -1,8 +1,18 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useTracking } from '~/composables/useTracking'
 
 const { trackJoin, trackProjectsScroll } = useTracking()
+
+const { app } = useRuntimeConfig()
+const heroSrc = `${app.baseURL}images/hero-team.jpg`
+
+const heroImg = ref(null)
+const heroFailed = ref(false)
+onMounted(() => {
+  const img = heroImg.value
+  if (img && img.complete && img.naturalWidth === 0) heroFailed.value = true
+})
 
 const stats = [
   { n: "8+", label: "Wolontariuszy" },
@@ -65,11 +75,31 @@ const stats = [
                     <div class="absolute -top-4 -right-4 w-full h-full border-2 border-accent rounded-3xl z-0"></div>
                     
                     <div class="relative w-full h-full rounded-3xl overflow-hidden shadow-2xl z-10 bg-white">
-                        <NuxtImg fetchpriority="high" preload="true"
-                            src="/images/hero-team.jpg"
+                        <img
+                            v-if="!heroFailed"
+                            ref="heroImg"
+                            :src="heroSrc"
                             alt="Zespół Code for Poznań podczas pracy"
-                            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2  h-[100%] max-w-none object-cover rotate-90"
+                            width="3024"
+                            height="4032"
+                            fetchpriority="high"
+                            decoding="async"
+                            class="w-full h-full object-cover"
+                            @error="heroFailed = true"
                         />
+                        <!-- Zastępnik, gdy zdjęcie się nie wczyta -->
+                        <div
+                            v-else
+                            role="img"
+                            aria-label="Zespół Code for Poznań podczas pracy"
+                            class="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary-soft via-surface-light to-accent-soft"
+                        >
+                            <img
+                                :src="`${app.baseURL}images/logo/code-for-poznan-horizontal.svg`"
+                                alt=""
+                                class="w-2/3 max-w-xs h-auto opacity-80"
+                            />
+                        </div>
                     </div>
                         <!-- https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=900&fit=crop&auto=format -->
                 </div>
