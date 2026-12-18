@@ -40,7 +40,11 @@ export default {
           arrow: "var(--button-arrow)",
           submit: "var(--button-submit)",
         },
-        footer: "var(--footer)",
+        footer: {
+          DEFAULT: "var(--footer)",
+          muted: "var(--footer-muted)",
+          label: "var(--footer-label)",
+        },
         background: "var(--background)",
         comunity: "var(--comunity)",
         form: {

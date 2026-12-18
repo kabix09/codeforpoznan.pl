@@ -62,7 +62,7 @@ const year = new Date().getFullYear()
                     </span>
                 </div>
 
-                <p class="font-body text-text-muted text-sm leading-relaxed mb-6"
+                <p class="font-body text-footer-muted text-sm leading-relaxed mb-6"
                 >
                     Społeczność civic tech działająca na rzecz organizacji społecznych.
                     Część sieci Code for All.
@@ -78,7 +78,7 @@ const year = new Date().getFullYear()
                         :aria-label="social.label"
                         :title="`Odwiedź profil na ${social.label}`"
                         @click="trackJoin(`footer_${social.label.toLowerCase()}`)"
-                        class="w-8 h-8 border border-white/10 flex items-center justify-center text-text-muted hover:text-primary hover:border-primary/40 transition-all"
+                        class="w-8 h-8 border border-white/10 flex items-center justify-center text-footer-muted hover:text-primary hover:border-primary/40 transition-all"
                     >
                         <component :is="social.icon" />
                     </a>
@@ -86,14 +86,14 @@ const year = new Date().getFullYear()
             </div>
 
             <div>
-                <p class="font-mono text-[#7A8A96]/50 text-xs uppercase tracking-[0.2em] mb-5">
+                <p class="font-mono text-footer-label text-xs uppercase tracking-[0.2em] mb-5">
                     Nawigacja
                 </p>
                 <ul class="flex flex-col gap-3">
                     <li v-for="l in links" :key="l">
                         <a 
                             :href="l.href"
-                            class="font-body text-text-muted hover:text-white text-sm transition-colors"
+                            class="font-body text-footer-muted hover:text-white text-sm transition-colors"
                         >
                             {{ l.label }}
                         </a>
@@ -102,13 +102,13 @@ const year = new Date().getFullYear()
             </div>
 
             <div id="kontakt" class="scroll-mt-24">
-                <p class="font-mono text-[#7A8A96]/50 text-xs uppercase tracking-[0.2em] mb-5">
+                <p class="font-mono text-footer-label text-xs uppercase tracking-[0.2em] mb-5">
                     Kontakt
                 </p>
                 <p class="font-body text-sm mb-1">
-                    <a href="mailto:hello@codeforpoznan.pl" class="text-text-muted hover:text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors">hello@codeforpoznan.pl</a>
+                    <a href="mailto:hello@codeforpoznan.pl" class="text-footer-muted hover:text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors">hello@codeforpoznan.pl</a>
                 </p>
-                <p class="font-body text-text-muted text-sm mb-8">Poznań, Polska</p>
+                <p class="font-body text-footer-muted text-sm mb-8">Poznań, Polska</p>
                 <a
                     href="#dolacz-do-nas"
                     @click="trackJoin('footer_join')"
@@ -121,8 +121,8 @@ const year = new Date().getFullYear()
 
         <div class="border-t border-[#ffffff]/8">
             <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-3">
-                <span class="font-mono text-text-muted text-xs">© {{ year }} Code for Poznań · MIT License</span>
-                <span class="font-mono text-text-muted text-xs">Built with ❤ by volunteers</span>
+                <span class="font-mono text-footer-muted text-xs">© {{ year }} Code for Poznań · MIT License</span>
+                <span class="font-mono text-footer-muted text-xs">Built with ❤ by volunteers</span>
             </div>
         </div>
     </footer>
