@@ -44,13 +44,7 @@ const closeMenu = () => {
                     @click="onLogoClick"
                     class="flex items-center shrink-0 py-2 -my-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
                 >
-                    <NuxtImg
-                        src="/images/logo/code-for-poznan-horizontal.svg"
-                        alt="Code for Poznań – strona główna"
-                        width="190"
-                        height="16"
-                        class="h-4 sm:h-5 w-auto"
-                    />
+                    <LayoutLogo class="h-4 sm:h-5 w-auto" />
                 </NuxtLink>
 
                 <div class="hidden md:flex items-center gap-8">
