@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { Check, Code, PaintbrushVertical, BarChart2, ClipboardPenLine } from 'lucide-vue-next'; // Zmieniono import na lucide-vue-next (spójność z Navbar)
+import { Check, Code, PaintbrushVertical, BarChart2, ClipboardPenLine, GraduationCap, Sparkles, PenLine } from 'lucide-vue-next'; // Zmieniono import na lucide-vue-next (spójność z Navbar)
 import { useForm, Field } from 'vee-validate'
 import * as yup from 'yup'
 import { useTracking } from '~/composables/useTracking'
@@ -14,7 +14,13 @@ const roles = [
   { id: "design", label: "Designer",        icon: PaintbrushVertical,    desc: "UX/UI, grafika, badania" },
   { id: "test",   label: "Tester",          icon: BarChart2, desc: "Testowanie, debugowanie" },
   { id: "pm",     label: "Project Manager", icon: ClipboardPenLine,   desc: "Zarządzanie, koordynacja" },
+  { id: "learn",  label: "Chcę się uczyć",  icon: GraduationCap, desc: "Dopiero zaczynam" },
+  { id: "new",    label: "Coś nowego",      icon: Sparkles,      desc: "Chcę spróbować innej dziedziny" },
 ];
+
+// Free-text option, shown as a full-width tile below the predefined roles
+const OTHER_ROLE = "other"
+const otherRole = ref('')
 
 const submited = ref(false)
 
@@ -49,13 +55,21 @@ const switchFormType = (type) => {
     submited.value = false
     resetForm()
     selected.value = []
+    otherRole.value = ''
 
     trackFormTabChange(type)
 }
 
 const onSubmit = handleSubmit((values) => {
     const finalData = formType.value === 'join' 
-        ? { type: 'join', ...values, roles: selected.value }
+        ? {
+            type: 'join',
+            ...values,
+            roles: selected.value,
+            ...(selected.value.includes(OTHER_ROLE) && otherRole.value.trim()
+                ? { otherRole: otherRole.value.trim() }
+                : {}),
+          }
         : { type: 'issue', ...values }
 
     console.log('Dane formularza:', finalData)
@@ -113,7 +127,7 @@ const onSubmit = handleSubmit((values) => {
                                     : 'bg-form-tab-inactive border-transparent text-text-muted hover:text-text-main'
                             ]"
                         >
-                            Dołącz do zespołu
+                            Zacznij tworzyć z nami
                         </button>
                         <button
                             type="button"
@@ -127,7 +141,7 @@ const onSubmit = handleSubmit((values) => {
                                     : 'bg-form-tab-inactive border-transparent text-text-muted hover:text-text-main'
                             ]"
                         >
-                            Zgłoś problem
+                            Zaproponuj współpracę
                         </button>
                     </div>
 
@@ -203,8 +217,13 @@ const onSubmit = handleSubmit((values) => {
                                         <span v-if="errors.phone" class="text-red-500 text-xs mt-0.5">{{ errors.phone }}</span>
                                     </div>
 
-                                    <div v-if="formType === 'join'" class="flex flex-col gap-2">
-                                        <label class="font-bold text-text-main text-sm">Twoja rola</label>
+                                    <div v-if="formType === 'join'" role="group" aria-labelledby="form_roles_label" aria-describedby="form_roles_hint" class="flex flex-col gap-2">
+                                        <span id="form_roles_label" class="font-bold text-text-main text-sm">
+                                            Czym chcesz się zająć? <span class="font-medium text-text-muted">(opcjonalnie)</span>
+                                        </span>
+                                        <p id="form_roles_hint" class="text-text-muted text-xs font-medium -mt-1">
+                                            Możesz zaznaczyć kilka opcji albo żadnej.
+                                        </p>
                                         <div class="grid grid-cols-2 gap-3">
                                             <button
                                                 v-for="{ id, label, icon: Icon, desc } in roles"
@@ -227,6 +246,45 @@ const onSubmit = handleSubmit((values) => {
                                                 <div class="font-display font-bold text-text-main text-sm">{{ label }}</div>
                                                 <div class="text-text-muted text-xs mt-1 font-medium">{{ desc }}</div>
                                             </button>
+
+                                            <!-- "Other" option: full width, reveals a free-text input when selected -->
+                                            <div
+                                                :class="[
+                                                    'col-span-2 border rounded-xl transition-all',
+                                                    selected.includes(OTHER_ROLE)
+                                                    ? 'border-primary bg-primary-soft ring-1 ring-primary'
+                                                    : 'border-border-subtle hover:border-primary/50 bg-surface-light'
+                                                ]"
+                                            >
+                                                <button
+                                                    type="button"
+                                                    :aria-pressed="selected.includes(OTHER_ROLE)"
+                                                    aria-controls="form_other_role"
+                                                    @click="toggle(OTHER_ROLE)"
+                                                    class="w-full text-left p-4 flex items-center gap-3"
+                                                >
+                                                    <PenLine
+                                                        :size="20"
+                                                        :class="['shrink-0', selected.includes(OTHER_ROLE) ? 'text-primary' : 'text-text-light']"
+                                                    />
+                                                    <span>
+                                                        <span class="block font-display font-bold text-text-main text-sm">Inne</span>
+                                                        <span class="block text-text-muted text-xs mt-1 font-medium">Opisz własnymi słowami</span>
+                                                    </span>
+                                                </button>
+                                                <div v-if="selected.includes(OTHER_ROLE)" class="px-4 pb-4">
+                                                    <label for="form_other_role" class="sr-only">Czym chcesz się zająć – własna odpowiedź</label>
+                                                    <input
+                                                        id="form_other_role"
+                                                        v-model="otherRole"
+                                                        type="text"
+                                                        maxlength="200"
+                                                        class="w-full font-body bg-surface-light border border-border-subtle rounded-lg text-text-main px-4 py-3 text-sm
+                                                                focus:outline-none focus:border-primary transition-colors placeholder:text-text-light"
+                                                        placeholder="np. copywriting, analiza danych, social media"
+                                                    />
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
 
