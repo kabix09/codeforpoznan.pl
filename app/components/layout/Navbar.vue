@@ -5,8 +5,16 @@ import { useTracking } from '~/composables/useTracking'
 
 const { trackJoin } = useTracking()
 
+const route = useRoute()
+
+const onLogoClick = () => {
+  isOpen.value = false
+  if (route.path === '/') {
+    window.scrollTo({ top: 0 })
+  }
+}
+
 const navLinks = [
-  { label: 'Strona główna', href: '#' },
   { href: "#o-nas", label: "O nas" },
   { href: "#jak-dzialamy", label: "Jak działamy" },
   { href: "#nasze-projekty", label: "Projekty" },
@@ -31,17 +39,12 @@ const closeMenu = () => {
             <!-- Główny pasek nawigacji -->
             <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
             
-                <NuxtLink to="/" class="flex items-center gap-2.5">
-                    <div class="w-7 h-7 bg-primary flex items-center justify-center">
-                        <span :style="{ fontWeight: 800 }" class="font-display text-white text-[10px] tracking-tight">C4P</span>
-                    </div>
-
-                    <span :style="{ fontWeight: 700 }" class="font-display font-bold text-foreground text-sm hidden sm:block">
-                        <span aria-hidden="true" class="font-mono font-bold text-foreground">
-                            {{ '<CODE_for_POZNAN/>' }}
-                        </span>
-                        <span class="sr-only">Code for Poznan</span>
-                    </span>
+                <NuxtLink
+                    to="/"
+                    @click="onLogoClick"
+                    class="flex items-center shrink-0 py-2 -my-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
+                >
+                    <LayoutLogo class="h-4 sm:h-5 w-auto" />
                 </NuxtLink>
 
                 <div class="hidden md:flex items-center gap-8">
