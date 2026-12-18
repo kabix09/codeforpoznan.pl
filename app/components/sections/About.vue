@@ -5,8 +5,26 @@ import pillars from '~/constants/pilars'
 <template>
     <section id="o-nas" class="bg-surface-light py-24 pb-12 lg:py-32 lg:pb-24 border-border-subtle">
         <div class="mx-auto max-w-7xl px-6 lg:px-8">
-            <h2 class="absolute w-fit font-display font-extrabold text-4xl tracking-tight text-text-main sm:text-4.5xl leading-tight"
-                :style="{ transform: 'translateY(-8rem)'}">
+            <!--
+              Section heading: intentionally overlaps the Hero/About boundary.
+
+              Expected behaviour:
+              - All viewports: the heading is pulled up by 8rem (-mt-32), so its first line
+                sits across the border with the Hero section. This offset is a deliberate
+                design choice that breaks the hard edge between the two sections.
+              - Desktop (lg+): forced line breaks render the heading as three lines;
+                the description below keeps its original position.
+              - Mobile / narrow viewports and enlarged text: the heading wraps onto more lines
+                and pushes the description down. It must never overlap the description.
+
+              Implementation notes:
+              - Use a negative margin, not `absolute` + `translateY`. The heading must stay
+                in the normal document flow so its real height is taken into account.
+              - `relative z-10` is required: Hero is a positioned element, so without it
+                Hero's background would be painted over the part of the heading
+                that extends into it.
+            -->
+            <h2 class="relative z-10 -mt-32 font-display font-extrabold text-4xl tracking-tight text-text-main sm:text-4.5xl leading-tight">
                 Jesteśmy grupą wolontariuszy, <br class="hidden lg:block" />
                 która tworzy otwarte narzędzia <br class="hidden lg:block" />dla organizacji społecznych.
                 
