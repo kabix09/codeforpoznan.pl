@@ -8,6 +8,8 @@ import '@fontsource/jetbrains-mono/400.css'
 import { useHead, useSeoMeta } from '#imports'
 import pillars from '~/constants/pilars'
 
+const { socials } = useRuntimeConfig().public
+
 const mergedOrganizationSchema = computed(() => JSON.stringify({
   "@context": "https://schema.org",
   "@type": ["NGO", "LocalBusiness"],
@@ -27,9 +29,9 @@ const mergedOrganizationSchema = computed(() => JSON.stringify({
     { "@type": "Region", "name": "Wielkopolska" }
   ],
   "sameAs": [
-    "https://github.com/CodeForPoznan/",
-    "https://www.facebook.com/CodeForPL",
-    "https://linkedin.com/company/codeforpoznan"
+    socials.github,
+    socials.facebook,
+    socials.linkedin
   ],
   "keywords": "wolontariat IT, civic tech, programowanie, projekty open source, pomoc NGO",
   // Łączymy ręczne słowa kluczowe z dynamicznymi filarami

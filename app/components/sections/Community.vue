@@ -18,16 +18,18 @@ const circleConfig = {
     }
 };
 
+const { socials: socialUrls } = useRuntimeConfig().public
+
 const leftSocials = [
     {
         label: 'LinkedIn',
-        href: 'https://www.linkedin.com/company/codeforpoznan',
+        href: socialUrls.linkedin,
         icon: 'linkedin',
         pos: { left: '0.2%', top: '46%' }
     },
     {
         label: 'Slack',
-        href: 'https://codeforpoznan.slack.com/',
+        href: socialUrls.slack,
         icon: 'slack',
         pos: { left: '93.3%', top: '75%' }
     }
@@ -36,7 +38,7 @@ const leftSocials = [
 const rightSocials = [
     {
         label: 'Facebook',
-        href: 'https://www.facebook.com/CodeForPL',
+        href: socialUrls.facebook,
         icon: 'facebook',
         pos: { left: '96.2%', top: '69.1%' }
     }

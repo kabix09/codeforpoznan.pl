@@ -30,11 +30,13 @@ const SlackIcon = () => h('svg', { xmlns: 'http://www.w3.org/2000/svg', width: '
   h('path', { d: 'M8.5 5H10v1.5A1.5 1.5 0 1 0 8.5 5Z' })
 ])
 
+const { socials: socialUrls } = useRuntimeConfig().public
+
 const socials = [
-  { icon: GithubIcon,   href: "https://github.com/CodeForPoznan", label: "GitHub" },
-  { icon: LinkedinIcon, href: "https://www.linkedin.com/company/codeforpoznan/", label: "LinkedIn" },
-  { icon: FacebookIcon, href: "https://www.facebook.com/CodeForPL", label: "Facebook" },
-  { icon: SlackIcon,    href: "https://codeforpoznan.slack.com/", label: "Slack" },
+  { icon: GithubIcon,   href: socialUrls.github, label: "GitHub" },
+  { icon: LinkedinIcon, href: socialUrls.linkedin, label: "LinkedIn" },
+  { icon: FacebookIcon, href: socialUrls.facebook, label: "Facebook" },
+  { icon: SlackIcon,    href: socialUrls.slack, label: "Slack" },
 ]
 
 const links = [

@@ -10,6 +10,17 @@ export default defineNuxtConfig({
     '/': { prerender: true }
   },
   devtools: { enabled: true },
+  // Social media links (set via .env / CI variables, see .env.example)
+  runtimeConfig: {
+    public: {
+      socials: {
+        github:   process.env.SOCIAL_GITHUB_URL   || 'https://github.com/CodeForPoznan',
+        linkedin: process.env.SOCIAL_LINKEDIN_URL || 'https://www.linkedin.com/company/codeforpoznan/',
+        facebook: process.env.SOCIAL_FACEBOOK_URL || 'https://www.facebook.com/CodeForPL',
+        slack:    process.env.SOCIAL_SLACK_URL    || 'https://codeforpoznan.slack.com/',
+      },
+    },
+  },
   colorMode: {
     classSuffix: '',
     preference: 'light', /* system */
