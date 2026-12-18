@@ -52,14 +52,19 @@ const year = new Date().getFullYear()
     <footer id="wolontariat" class="bg-footer rounded-tl-[40px]  rounded-tr-[40px]">
         <div class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-3 gap-12">
             <div>
-                <div class="mb-5">
+                <div class="flex items-center gap-3 mb-5">
                     <NuxtImg
                         src="/images/logo/code-for-poznan-square-white.svg"
-                        alt="Code for Poznań"
+                        alt=""
+                        aria-hidden="true"
                         width="215"
                         height="197"
-                        class="h-16 w-auto"
+                        class="h-10 w-auto shrink-0"
                     />
+
+                    <span class="font-display font-bold text-white text-sm">
+                        Code for Poznan
+                    </span>
                 </div>
 
                 <p class="font-body text-text-muted text-sm leading-relaxed mb-6"
