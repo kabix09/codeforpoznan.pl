@@ -17,7 +17,7 @@ const navLinks = [
   { href: "#o-nas", label: "O nas" },
   { href: "#jak-dzialamy", label: "Jak działamy" },
   { href: "#nasze-projekty", label: "Projekty" },
-  { href: '#wolontariat', label: 'Kontakt' },
+  { href: '#kontakt', label: 'Kontakt' },
 ]
 
 const isOpen = ref(false)
@@ -104,11 +104,11 @@ const closeMenuAndFocus = () => {
                     </div>
                     <a
                         href="#dolacz-do-nas"
-                        @click="trackJoin('nav_support_desktop')"
+                        @click="trackJoin('nav_join_desktop')"
                         :style="{ fontWeight: 700 }"
                         class="font-display font-bold bg-primary rounded-md text-white px-5 py-2 text-sm hover:bg-primary-active transition-colors"
                     >
-                        Wesprzyj nas
+                        Dołącz do nas
                     </a>
                 </div>
 
@@ -151,11 +151,11 @@ const closeMenuAndFocus = () => {
 
                 <a 
                     href="#dolacz-do-nas" 
-                    @click="() => { isOpen = false; trackJoin('nav_support_mobile'); }"
+                    @click="() => { isOpen = false; trackJoin('nav_join_mobile'); }"
                     :style="{ fontWeight: 700 }" 
                     class="font-display font-bold bg-primary text-white px-5 py-2.5 text-sm text-center hover:bg-primary-active transition-colors mt-1 rounded"
                 >
-                    Wesprzyj nas
+                    Dołącz do nas
                 </a>
             </div>
         </nav>
