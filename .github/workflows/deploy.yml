@@ -23,6 +23,13 @@ jobs:
         run: npm install
       - name: Generate static site
         run: npm run generate
+        env:
+          # Repository variables (Settings → Secrets and variables → Actions → Variables).
+          # Unset variables fall back to defaults in nuxt.config.ts.
+          SOCIAL_GITHUB_URL: ${{ vars.SOCIAL_GITHUB_URL }}
+          SOCIAL_LINKEDIN_URL: ${{ vars.SOCIAL_LINKEDIN_URL }}
+          SOCIAL_FACEBOOK_URL: ${{ vars.SOCIAL_FACEBOOK_URL }}
+          SOCIAL_SLACK_URL: ${{ vars.SOCIAL_SLACK_URL }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

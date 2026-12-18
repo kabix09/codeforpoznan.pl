@@ -15,6 +15,7 @@ import type Project from '~/types/projects'
 import { useTracking } from '~/composables/useTracking'
 
 const { trackProjectsScroll, trackGithub, trackProjectOpen } = useTracking()
+const githubUrl = useRuntimeConfig().public.socials.github
 
 const active = ref<Project | null>(null);
 const swiperInstance = ref<any>(null);
@@ -78,7 +79,7 @@ const handleOpenProject = (p: Project) => {
         <div class="flex flex-col ml-2">
           <!-- Napis + Strzałka -->
           <a
-            href="https://github.com/CodeForPoznan"
+            :href="githubUrl"
             target="_blank"
             rel="noopener noreferrer"
             @click="trackGithub('all_projects_link')"
