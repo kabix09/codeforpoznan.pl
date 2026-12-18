@@ -1,4 +1,8 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+
+// Na GitHub Pages strona działa w podkatalogu /codeforpoznan.pl/ – ścieżki w <head>
+// nie dostają baseURL automatycznie, więc dokładamy go ręcznie.
+const baseURL = process.env.NODE_ENV === 'production' ? '/codeforpoznan.pl/' : '/'
 export default defineNuxtConfig({
   compatibilityDate: '2026-08-15',
   ssr: true,
@@ -13,7 +17,7 @@ export default defineNuxtConfig({
   },
   css: ['~/assets/css/main.css'],
   app: {
-    baseURL: process.env.NODE_ENV === 'production' ? '/codeforpoznan.pl/' : '/',
+    baseURL,
     nitro: {
       preset: 'github-pages'
     },
@@ -21,7 +25,9 @@ export default defineNuxtConfig({
       charset: 'utf-8',
       viewport: 'width=device-width, initial-scale=1',
       link: [
-        { rel: 'icon', type: 'image/png', href: '/favicon.png' },
+        { rel: 'icon', href: `${baseURL}favicon.ico`, sizes: '16x16 32x32 48x48' },
+        { rel: 'icon', type: 'image/png', href: `${baseURL}favicon-32x32.png`, sizes: '32x32' },
+        { rel: 'apple-touch-icon', href: `${baseURL}apple-touch-icon.png` },
         { rel: 'canonical', href: 'https://codeforpoznan.pl' } 
       ]
     }
