@@ -53,6 +53,8 @@
 
   --comunity: var(--bg-base); /* ok */
   --footer: var(--text-main); /* ok */
+  --footer-muted: #94A3B8;  /* footer is dark in light mode too: light grey for AA contrast (6.96:1) */
+  --footer-label: #7A8A96;  /* column headings, 5.02:1 */
   --form: var(--bg-base); /* ok */
   --form-tab-inactive: var(--surface-mid);
   --button-submit: var(--surface-mid);
@@ -104,6 +106,8 @@
 
   --comunity: var(--bg-base); /* ok */
   --footer: var(--bg-base); /* ok */
+  --footer-muted: var(--text-muted);         /* unchanged in dark mode */
+  --footer-label: rgb(122 138 150 / 0.5);   /* unchanged in dark mode (#7A8A96 at 50%) */
   --form: var(--surface-mid); /* ok */
   --form-tab-inactive: var(--bg-base);
   --button-submit: #0F172A;
